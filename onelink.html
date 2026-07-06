@@ -13,7 +13,7 @@
 
   <div class="workspace-viewport">
     
-    <!-- LEFT PERSISTENT SIDEBAR -->
+    <!-- PERSISTENT SIDEBAR PANEL -->
     <aside class="sidebar-anchor">
       <div class="profile-card-premium">
         <div class="avatar-glow-wrapper">
@@ -30,7 +30,7 @@
       <div class="theme-selector-box">
         <span class="theme-box-label">THEME MATRIX</span>
         <div class="theme-dots-row">
-          <button class="theme-dot dot-default active" data-vibe-set="default"></button>
+          <button class="theme-dot dot-default" data-vibe-set="default"></button>
           <button class="theme-dot dot-neon" data-vibe-set="neon"></button>
           <button class="theme-dot dot-emerald" data-vibe-set="emerald"></button>
           <button class="theme-dot dot-minimal" data-vibe-set="minimal"></button>
@@ -48,15 +48,16 @@
         </div>
       </div>
 
+      <!-- Navigation Router Link Deck Setup -->
       <nav class="deck-controls">
-        <a href="/" class="nav-btn">Home Base</a>
-        <a href="/onelink" class="nav-btn text-blue active">🔗 OneLink Matrix</a>
-        <a href="/mail" class="nav-btn text-purple">📬 Ghost Mail</a>
-        <a href="/course" class="nav-btn text-gold">✨ Masterclass</a>
+        <a href="index.html" class="nav-btn">Home Base</a>
+        <a href="onelink.html" class="nav-btn text-blue active">🔗 OneLink Matrix</a>
+        <a href="mail.html" class="nav-btn text-purple">📬 Ghost Mail</a>
+        <a href="course.html" class="nav-btn text-gold">✨ Masterclass</a>
       </nav>
     </aside>
 
-    <!-- RIGHT CONTENT SLOT: PREMIUM SOCIAL DIRECTORY LINK CHIPS -->
+    <!-- MAIN DISPLAY: premium LINK DIRECTORY DECK -->
     <main class="content-deck-slot">
       <div class="section-title-wrap">
         <h2>OneLink Network</h2>
@@ -98,6 +99,7 @@
         </a>
       </div>
     </main>
+
   </div>
 
   <script src="app.js"></script>
