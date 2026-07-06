@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Irfan Safi | System Portfolio</title>
+  <title>Irfan Safi | Premium Personal Hub</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-vibe="default">
 
-  <!-- Full-Screen Interactive Workspace Grid -->
   <div class="workspace-viewport">
     
-    <!-- 1. LEFT STATIC PERSISTENT CORE -->
+    <!-- LEFT PERSISTENT PANEL: THE IDENTITY BLOCK -->
     <aside class="sidebar-anchor">
       <div class="profile-card-premium">
         <div class="avatar-glow-wrapper">
@@ -23,171 +22,106 @@
         </div>
         <div class="profile-meta">
           <h2>Irfan Safi</h2>
-          <p class="title-sub">System Architect & Developer</p>
-          <div class="location-pill">
-            <svg class="geo-icon" viewBox="0 0 24 24"><path d="M12 0C7.802 0 4 3.129 4 7.333c0 4.708 6.963 15.222 7.46 15.97a.647.647 0 0 0 1.08 0C13.037 22.555 20 12.041 20 7.333 20 3.129 16.198 0 12 0zm0 10a2.667 2.667 0 1 1 0-5.334A2.667 2.667 0 0 1 12 10z"/></svg>
-            <span>Chattogram, BD</span>
-          </div>
+          <p class="title-sub">Digital Curator & Creator</p>
+          <div class="location-pill">📍 Chattogram, BD</div>
         </div>
       </div>
 
-      <!-- Realtime Engine Diagnostics -->
+      <!-- Live Tickers -->
       <div class="diagnostics-panel">
         <div class="diag-row">
-          <span class="diag-lbl">CHRONO_AGE</span>
-          <span id="live-age" class="diag-val mono-font">00.00000000</span>
+          <span class="diag-lbl">TIME ALIVE</span>
+          <span id="live-age" class="diag-val font-mono">00.00000000</span>
         </div>
         <div class="diag-row">
-          <span class="diag-lbl">SYS_STATUS</span>
-          <span class="diag-val text-green mono-font">OPERATIONAL</span>
-        </div>
-        <div class="diag-row">
-          <span class="diag-lbl">CORE_STACK</span>
-          <span class="diag-val text-blue mono-font">JS / FIREBASE</span>
+          <span class="diag-lbl">CURRENT VIBE</span>
+          <span id="current-vibe-display" class="diag-val text-cyan">STANDARD</span>
         </div>
       </div>
 
-      <!-- Navigation Control Core Deck Buttons -->
+      <!-- Navigation Deck Buttons -->
       <nav class="deck-controls">
-        <button class="nav-btn active" data-target="home">
-          <span class="nav-idx">// 01</span> <span class="nav-txt">Overview Workspace</span>
-        </button>
-        <button class="nav-btn" data-target="projects">
-          <span class="nav-idx">// 02</span> <span class="nav-txt">Active Pipelines</span>
-        </button>
-        <button class="nav-btn" data-target="socials">
-          <span class="nav-idx">// 03</span> <span class="nav-txt">Social Directories</span>
-        </button>
+        <button class="nav-btn active" data-target="home">Home Base</button>
+        <button class="nav-btn" data-target="vibe">Vibe Check</button>
+        <button class="nav-btn" data-target="vault">The Vault</button>
+        <button class="nav-btn text-gold" data-target="course">✨ Masterclass</button>
       </nav>
     </aside>
 
-    <!-- 2. RIGHT DYNAMIC HUB SLOT CONTENT DECK -->
+    <!-- RIGHT DYNAMIC PANEL: THE CONTENT HUB -->
     <main class="content-deck-slot">
       
-      <!-- PAGE TAB: HOME WORKSPACE -->
+      <!-- PAGE 1: HOME BASE -->
       <div class="deck-page active" id="page-home">
         <div class="luxury-card intro-hero">
-          <span class="system-tag">[PROTOCOL_OVERVIEW]</span>
-          <h1>Engineering clean digital environments with raw algorithmic optimization.</h1>
-          <p>Developing minimalist graphical layouts, modular cloud architectures, and data platforms utilizing modern performance engineering.</p>
+          <span class="system-tag">WELCOME_NODE</span>
+          <h1>Designing a digital lifestyle, capturing moments, & building identity.</h1>
+          <p>Welcome to my private digital space. This is a high-end interactive matrix designed to unify my socials, content streams, and future educational pipelines.</p>
         </div>
 
-        <!-- Interactive Playground Terminal Subsystem -->
-        <div class="interactive-terminal-box">
-          <div class="term-banner">
-            <span class="term-title">Interactive Terminal Sandbox (Type 'help' or 'socials')</span>
-            <div class="term-indicators"><span class="ind"></span><span class="ind"></span></div>
-          </div>
-          <div class="term-output-area" id="terminal-screen">
-            <div class="output-line text-muted">Initial connection successfully authenticated with irfansafi@hub.</div>
-            <div class="output-line">Type <span class="text-green">help</span> to begin scanning standard subroutines.</div>
-          </div>
-          <div class="term-input-line">
-            <span class="term-prompt">irfansafi_sandbox$</span>
-            <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Enter system command...">
+        <div class="luxury-card featured-widget">
+          <h3>Quick Links Terminal</h3>
+          <div class="social-links-grid">
+            <a href="https://instagram.com/irfan_safi00" target="_blank" class="social-chip">Instagram</a>
+            <a href="https://tiktok.com/@irfan_safi00" target="_blank" class="social-chip">TikTok</a>
+            <a href="https://facebook.com/irfan.safi00" target="_blank" class="social-chip">Facebook</a>
           </div>
         </div>
       </div>
 
-      <!-- PAGE TAB: ACTIVE PIPELINES -->
-      <div class="deck-page" id="page-projects">
+      <!-- PAGE 2: INTERACTIVE VIBE CHECK -->
+      <div class="deck-page" id="page-vibe">
         <div class="section-title-wrap">
-          <span class="system-tag">// PIPELINES</span>
-          <h2>Production Infrastructure Projects</h2>
+          <h2>Vibe Controller Matrix</h2>
+          <p class="text-muted">Click a state block to mutate the lighting and energy of this entire digital ecosystem.</p>
         </div>
-        <div class="pipeline-matrix-grid">
-          
-          <div class="luxury-card pipeline-card">
-            <div class="card-status-strip sync"></div>
-            <div class="pipe-header">
-              <h3>Cloud Database Core</h3>
-              <span class="badge badge-cyan">Firebase Storage</span>
-            </div>
-            <p>Architecting serverless data schemas, granular security definitions, and edge-cached real-time content delivery nodes.</p>
-            <div class="language-bar-wrapper">
-              <div class="lang-fill fill-js" style="width: 70%;"></div>
-              <div class="lang-fill fill-db" style="width: 30%;"></div>
-            </div>
-            <div class="lang-labels">
-              <span>JavaScript (70%)</span> <span>NoSQL (30%)</span>
-            </div>
-          </div>
 
-          <div class="luxury-card pipeline-card">
-            <div class="card-status-strip dev"></div>
-            <div class="pipe-header">
-              <h3>Vanilla UI Optimization</h3>
-              <span class="badge badge-green">Performance</span>
-            </div>
-            <p>Removing bulky design package systems to deploy structural web apps at zero latency footprint.</p>
-            <div class="language-bar-wrapper">
-              <div class="lang-fill fill-html" style="width: 60%;"></div>
-              <div class="lang-fill fill-css" style="width: 40%;"></div>
-            </div>
-            <div class="lang-labels">
-              <span>HTML5 (60%)</span> <span>CSS3 (40%)</span>
-            </div>
+        <div class="vibe-grid">
+          <div class="vibe-tile custom-btn" data-vibe-set="neon">
+            <h3>Midnight Neon</h3>
+            <p>High contrast cyberpunk tones.</p>
           </div>
-
+          <div class="vibe-tile custom-btn" data-vibe-set="emerald">
+            <h3>Luxury Emerald</h3>
+            <p>Deep rich green and aesthetic gold.</p>
+          </div>
+          <div class="vibe-tile custom-btn" data-vibe-set="minimal">
+            <h3>Pure Minimal</h3>
+            <p>Clean, crisp luxury monochrome.</p>
+          </div>
         </div>
       </div>
 
-      <!-- PAGE TAB: SOCIAL CONNECTIONS (EMBEDDED DIRECTORY) -->
-      <div class="deck-page" id="page-socials">
+      <!-- PAGE 3: THE VAULT -->
+      <div class="deck-page" id="page-vault">
         <div class="section-title-wrap">
-          <span class="system-tag">// DIRECTORY</span>
-          <h2>Social Grid Matrix Connectors</h2>
+          <h2>The Media Vault</h2>
+          <p class="text-muted">A curated matrix of moments, aesthetics, and captures.</p>
         </div>
-        <div class="premium-social-flex-stack">
+        <div class="gallery-grid">
+          <div class="luxury-card gallery-item"><div class="img-mock">Style Capture 01</div></div>
+          <div class="luxury-card gallery-item"><div class="img-mock">Travel Frame 02</div></div>
+          <div class="luxury-card gallery-item"><div class="img-mock">Creative Edit 03</div></div>
+        </div>
+      </div>
+
+      <!-- PAGE 4: FUTURE COURSE PAGE -->
+      <div class="deck-page" id="page-course">
+        <div class="luxury-card course-hero">
+          <span class="gold-badge">COMING SOON</span>
+          <h2>The Irfan Safi Academy Blueprint</h2>
+          <p>I am architecting an exclusive digital masterclass series breaking down content curation, lifestyle designs, and scaling visual brands online.</p>
           
-          <a href="https://instagram.com/irfan_safi00" target="_blank" class="luxury-social-bar">
-            <div class="social-left-block">
-              <svg class="social-svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-              <span class="social-title">Instagram Portal</span>
-            </div>
-            <span class="social-handle mono-font">@irfan_safi00</span>
-          </a>
+          <div class="progress-container">
+            <div class="progress-bar-label"><span>System Pipeline Build State</span> <span>75% Complete</span></div>
+            <div class="progress-bar-track"><div class="progress-bar-fill"></div></div>
+          </div>
+        </div>
 
-          <a href="https://tiktok.com/@irfan_safi00" target="_blank" class="luxury-social-bar">
-            <div class="social-left-block">
-              <svg class="social-svg" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.05 1.62 4.2 1.23 1.34 2.97 2.13 4.78 2.29v3.91c-1.63-.05-3.24-.6-4.57-1.57-.54-.41-1.02-.9-1.43-1.44v6.62c0 1.95-.53 3.89-1.56 5.5-1.55 2.37-4.24 3.92-7.1 3.92-2.31 0-4.59-.96-6.17-2.65C.49 19.16-.25 16.73.06 14.3c.36-2.92 2.32-5.46 5.16-6.27.79-.22 1.62-.3 2.44-.24v3.96c-.84-.1-1.69.07-2.42.5-.96.58-1.59 1.6-1.7 2.71-.24 2.22 1.44 4.16 3.66 4.26 1.44.05 2.83-.73 3.51-2 .41-.75.59-1.61.57-2.47V0h1.25z"/></svg>
-              <span class="social-title">TikTok Feed Matrix</span>
-            </div>
-            <span class="social-handle mono-font">@irfan_safi00</span>
-          </a>
-
-          <a href="https://facebook.com/irfan.safi00" target="_blank" class="luxury-social-bar">
-            <div class="social-left-block">
-              <svg class="social-svg" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              <span class="social-title">Facebook Profile</span>
-            </div>
-            <span class="social-handle mono-font">@irfan.safi00</span>
-          </a>
-
-          <a href="https://snapchat.com/add/irfan_safi00" target="_blank" class="luxury-social-bar">
-            <div class="social-left-block">
-              <svg class="social-svg" viewBox="0 0 24 24"><path d="M12 0C5.7 0 0 4.2 0 10.2c0 3.3 1.8 6 4.5 7.5-.3.6-.9 1.5-2.1 1.8-.3.3-.3.6 0 .6 2.4 0 4.2-1.2 5.1-2.1 1.2.6 2.7.9 4.5.9 1.8 0 3.3-.3 4.5-.9.9.9 2.7 2.1 5.1 2.1.3 0 .3-.3 0-.6-1.2-.3-1.8-1.2-2.1-1.8 2.7-1.5 4.5-4.2 4.5-7.5C24 4.2 18.3 0 12 0zm5.1 12.9c-.3.3-.6.6-.9.6-.6 0-.9-.3-1.5-.6-.6-.3-1.5-.6-2.7-.6-1.2 0-2.1.3-2.7.6-.6.3-.9.6-1.5.6-.3 0-.6-.3-.9-.6-.3-.3-.3-.9 0-1.2.3-.3.9-.3 1.5-.3 1.2 0 2.1-.3 2.7-.6.6-.3.9-.9.9-1.5 0-.9-.6-1.8-1.5-2.1-.3-.3-.3-.6 0-.6.9 0 2.1.6 2.7 1.5.3.3.6.6.6.9 0 .6.3.9.9 1.2.6.3 1.2.3 1.5.3.3.3.3.9 0 1.2z"/></svg>
-              <span class="social-title">Snapchat Add Connector</span>
-            </div>
-            <span class="social-handle mono-font">@irfan_safi00</span>
-          </a>
-
-          <a href="https://threads.net/@irfan_safi00" target="_blank" class="luxury-social-bar">
-            <div class="social-left-block">
-              <svg class="social-svg" viewBox="0 0 24 24"><path d="M13.42 11.261c.422-.057.824-.132 1.205-.224v.001c.206-.442.348-.934.42-1.469h-1.625l-.001.002c-.004.595-.145 1.13-.42 1.593l-.001-.001c.142.043.283.076.422.098zm-3.084-1.691h1.536c.007-.532-.1-.994-.316-1.37a2.072 2.072 0 0 0-1.22-1.026v2.396zm1.666 4.786c.552 0 1.022-.162 1.391-.482.316-.272.545-.638.678-1.083h-2.07l.001.003c-.008.508-.17 1.02-.544 1.332a1.862 1.862 0 0 1-1.391.48c-.68 0-1.246-.37-1.636-1.071l-.001-.002a3.918 3.918 0 0 1-.368-1.748l.001-.004a4.137 4.137 0 0 1 .398-1.834c.394-.741.977-1.127 1.696-1.127.531 0 .979.227 1.32.673.282.373.454.836.504 1.38h1.706a4.264 4.264 0 0 0-1.121-2.736c-.662-.774-1.572-1.173-2.693-1.173-1.42 0-2.58.683-3.327 1.956-.583.987-.88 2.148-.88 3.426 0 1.267.29 2.417.859 3.407.72 1.258 1.851 1.91 3.328 1.91zM24 12c0 6.627-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0s12 5.373 12 12zm-5.076.104c.052-1.043-.133-2.097-.54-3.111a6.386 6.386 0 0 0-1.633-2.45c-.868-.813-1.92-1.43-3.14-1.768a11.138 11.138 0 0 0-5.83.336 8.358 8.358 0 0 0-4.048 3.326C3.12 9.482 2.8 10.746 2.8 12.097c0 1.362.316 2.625.928 3.666a8.435 8.435 0 0 0 4.093 3.313c.96.38 1.948.57 2.946.57a9.3 9.3 0 0 0 3.313-.591c1.077-.428 2.012-1.045 2.784-1.837a7.702 7.702 0 0 0 1.616-2.484 7.55 7.55 0 0 0 .524-2.63zm-3.355.013c-.007.456-.056.892-.148 1.302a3.834 3.834 0 0 1-.497 1.238 3.385 3.385 0 0 1-1.102 1.1c-.559.345-1.221.523-1.986.523-.628 0-1.182-.122-1.649-.365a3.178 3.178 0 0 1-1.144-.993c-.347-.504-.548-1.085-.6-1.728H7.135a4.707 4.707 0 0 0 .963 2.593 5.097 5.097 0 0 0 2.221 1.62c.594.225 1.229.339 1.883.339.914 0 1.761-.194 2.521-.577a5.21 5.21 0 0 0 1.854-1.644 5.923 5.923 0 0 0 .864-2.42c.075-.54.113-1.078.113-1.606v-.598H15.86c-.015.466-.086.914-.211 1.336z"/></svg>
-              <span class="social-title">Threads Pulse</span>
-            </div>
-            <span class="social-handle mono-font">@irfan_safi00</span>
-          </a>
-
-          <a href="https://x.com/irfan_safi00" target="_blank" class="luxury-social-bar">
-            <div class="social-left-block">
-              <svg class="social-svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              <span class="social-title">X Network Station</span>
-            </div>
-            <span class="social-handle mono-font">@irfan_safi00</span>
-          </a>
-
+        <div class="curriculum-preview">
+          <h3>Sneak Peek Curriculum</h3>
+          <div class="curriculum-row"><span>Module 01: Digital Presence Setup</span> <span class="text-muted">[Locked]</span></div>
+          <div class="curriculum-row"><span>Module 02: High-Value Aesthetics Secrets</span> <span class="text-muted">[Locked]</span></div>
         </div>
       </div>
 
