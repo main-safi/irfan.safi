@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Irfan Safi | Premium Personal Hub</title>
+  <title>Irfan Safi | Premium Hub</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 
   <div class="workspace-viewport">
     
-    <!-- LEFT PERSISTENT PANEL: IDENTITY & CONTROLS -->
+    <!-- PERSISTENT SIDEBAR -->
     <aside class="sidebar-anchor">
       <div class="profile-card-premium">
         <div class="avatar-glow-wrapper">
@@ -38,7 +38,7 @@
         </div>
       </div>
 
-      <!-- Live Diagnostics Panel -->
+      <!-- Live Diagnostics -->
       <div class="diagnostics-panel">
         <div class="diag-row">
           <span class="diag-lbl">TIME ALIVE</span>
@@ -50,15 +50,16 @@
         </div>
       </div>
 
-      <!-- Navigation Router Menu Link Deck -->
+      <!-- Navigation Router Link Deck -->
       <nav class="deck-controls">
-        <a href="index.html" class="nav-btn active">Home Base</a>
-        <a href="mail.html" class="nav-btn text-purple">📬 Ghost Mail</a>
-        <a href="course.html" class="nav-btn text-gold">✨ Masterclass</a>
+        <a href="/" class="nav-btn active">Home Base</a>
+        <a href="/onelink" class="nav-btn text-blue">🔗 OneLink Matrix</a>
+        <a href="/mail" class="nav-btn text-purple">📬 Ghost Mail</a>
+        <a href="/course" class="nav-btn text-gold">✨ Masterclass</a>
       </nav>
     </aside>
 
-    <!-- RIGHT PANEL CONTENT SLOT: VIDEO HUB -->
+    <!-- MAIN SLOT: PREMIUM CINEMATIC VIDEO PLAYER -->
     <main class="content-deck-slot">
       
       <div class="section-title-wrap">
@@ -66,34 +67,20 @@
         <p class="text-muted">High-production cinematic design concept display.</p>
       </div>
 
-      <!-- PREMIUM INTERACTIVE VIDEO PLAYER COMPONENT -->
       <div class="premium-video-wrapper">
         <div class="video-overlay-tint"></div>
-        
-        <!-- Replace poster with your high-res wallpaper image link, src with your mp4 stream video URL -->
         <video id="custom-premium-player" poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200" playsinline>
           <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-41753-large.mp4" type="video/mp4">
-          Your viewport engine does not support local background video playback wrappers.
         </video>
 
-        <!-- Player Interface Controls UI Overlay Layer -->
         <div class="video-controls-hud">
           <div class="video-progress-container" id="video-progress-bar">
             <div class="video-progress-fill" id="video-progress-fill"></div>
           </div>
           <div class="hud-buttons-row">
-            <button class="hud-btn" id="video-play-pause-btn" aria-label="Play Action Trigger">▶</button>
-            <button class="hud-btn" id="video-mute-btn" aria-label="Mute Volume Toggle">🔊</button>
+            <button class="hud-btn" id="video-play-pause-btn">▶</button>
+            <button class="hud-btn" id="video-mute-btn">🔊</button>
           </div>
-        </div>
-      </div>
-
-      <div class="luxury-card featured-widget">
-        <h3>Quick Links Terminal</h3>
-        <div class="social-links-grid">
-          <a href="https://instagram.com/irfan_safi00" target="_blank" class="social-chip">Instagram</a>
-          <a href="https://tiktok.com/@irfan_safi00" target="_blank" class="social-chip">TikTok</a>
-          <a href="https://facebook.com/irfan.safi00" target="_blank" class="social-chip">Facebook</a>
         </div>
       </div>
 
