@@ -3,107 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Irfan Safi | Hub</title>
+  <title>Irfan Safi | Terminal</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <main class="dashboard-wrapper">
-    <!-- Header Hero Section -->
-    <header class="hero-header">
-      <div class="profile-brand">
-        <div class="avatar-fallback">IS</div>
-        <div>
-          <h1>Hi, I'm <span class="gradient-text">Irfan Safi</span></h1>
-          <p class="subtitle">Developer & Creator based in Bangladesh 🇧🇩</p>
-        </div>
+  <main class="terminal-container">
+    <!-- Window Header Controls -->
+    <header class="terminal-header">
+      <div class="window-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
       </div>
-      <div class="live-status-pill">
-        <span class="pulse-dot"></span> Active Now
+      <div class="window-title">irfansafi@hub:~</div>
+      <div class="live-pulse-wrapper">
+        <span class="pulse-dot"></span> <span class="pulse-text">system_online</span>
       </div>
     </header>
 
-    <!-- The Master Bento Box Matrix Grid -->
-    <div class="unified-bento-grid">
+    <!-- Content Workspace -->
+    <div class="terminal-body">
       
-      <!-- Big Core Bio Card -->
-      <div class="bento-card col-span-2 primary-card">
-        <span class="card-label">About Me</span>
-        <h2>Engineering clean digital systems with vanilla stacks.</h2>
-        <p>I focus on raw web performance, minimalist layout aesthetics, and documenting my building pipelines. Currently designing custom interfaces and preparing structured development courses.</p>
-        <div class="bento-actions">
-          <a href="onelink/index.html" class="action-link-btn">View Social Directory /onelink →</a>
-        </div>
-      </div>
+      <!-- Identity System -->
+      <section class="section-block">
+        <span class="comment">// 01. IDENTITY PROTOCOL</span>
+        <h1 class="main-title">Irfan Safi</h1>
+        <p class="profile-bio">Software Developer crafting clean digital platforms from Chattogram, Bangladesh 🇧🇩</p>
+      </section>
 
-      <!-- Vital Metrics Card (With Live Age Counter) -->
-      <div class="bento-card metric-card">
-        <span class="card-label">Profile Stats</span>
-        <h3>Vital Metrics</h3>
-        <div class="metric-group">
-          <div class="metric-item-row">
-            <span class="sub-meta-text">Location</span>
-            <span class="highlight-text">Bangladesh</span>
-          </div>
-          <div class="metric-item-row">
-            <span class="sub-meta-text">Live Age</span>
-            <span class="highlight-text analytics-font" id="live-age">00.00000000</span>
-          </div>
+      <!-- Metric Grid Data -->
+      <section class="info-grid">
+        <div class="stat-box">
+          <span class="label">LIVE_AGE_TICKER</span>
+          <div id="live-age" class="mono-value">00.00000000</div>
         </div>
-      </div>
+        <div class="stat-box">
+          <span class="label">PRIMARY_STACK</span>
+          <div class="mono-value text-accent">JavaScript / Firebase</div>
+        </div>
+      </section>
 
-      <!-- Skills Hub (Real-time Learning Focus) -->
-      <div class="bento-card">
-        <span class="card-label">Brain Upgrades</span>
-        <h3>Learning Tracks</h3>
-        <ul class="activity-list">
+      <!-- Operational Status -->
+      <section class="section-block">
+        <span class="comment">// 02. ACTIVE PIPELINES</span>
+        <ul class="pipeline-list">
           <li>
-            <span>Vanilla Web APIs</span>
-            <span class="badge accent-badge">Deep Diving</span>
+            <span class="status-tag building">BUILDING</span>
+            <div class="pipeline-content">
+              <strong>Open Source Systems:</strong> Scaling interactive frontends with raw logic frameworks.
+            </div>
           </li>
           <li>
-            <span>Monetization UI Architecture</span>
-            <span class="badge">Polishing</span>
-          </li>
-          <li>
-            <span>Stripe Webhooks</span>
-            <span class="badge planned-badge">Up Next</span>
+            <span class="status-tag creating">CONFIGURING</span>
+            <div class="pipeline-content">
+              <strong>Firebase Ecosystems:</strong> Integrating serverless backends and authentication loops.
+            </div>
           </li>
         </ul>
-      </div>
+      </section>
 
-      <!-- Book Progress Tracker -->
-      <div class="bento-card">
-        <span class="card-label">On The Nightstand</span>
-        <h3>Reading Progress</h3>
-        <div class="book-meta">
-          <p class="highlight-text">Show Your Work!</p>
-          <p class="sub-meta-text">by Austin Kleon</p>
-        </div>
-        <div class="progress-container">
-          <div class="progress-fill" style="width: 65%;"></div>
-        </div>
-        <div class="progress-details">
-          <span>65% Complete</span>
-          <span class="sub-meta-text">Page 142</span>
-        </div>
-      </div>
-
-      <!-- Media Monitoring Station -->
-      <div class="bento-card">
-        <span class="card-label">Screen Time</span>
-        <h3>Last Watched</h3>
-        <div class="media-item">
-          <span class="media-icon">🍿</span>
-          <div>
-            <p class="highlight-text">Severance (Season 2)</p>
-            <p class="sub-meta-text">Rating: ⭐⭐⭐⭐⭐</p>
-          </div>
-        </div>
-      </div>
+      <!-- Execution Navigation -->
+      <footer class="terminal-footer">
+        <span class="prompt-arrow">&gt;</span> <a href="onelink/index.html" class="nav-action-link">execute ./go_to_social_directory</a>
+      </footer>
 
     </div>
   </main>
