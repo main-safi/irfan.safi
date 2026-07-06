@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   
-  // 1. HIGH-VALUE LIVE AGE TICKER ENGINE (Birthdate Parameters: July 28, 2008)
+  // 1. LIVE AGE CHRONO TICKER ENGINE (Birthdate Parameters: July 28, 2008)
   const displayAgeNode = document.getElementById('live-age');
   const internalBirthEpoch = new Date('2008-07-28T00:00:00');
 
@@ -14,66 +14,88 @@ document.addEventListener('DOMContentLoaded', () => {
   computeClockMetrics();
   setInterval(computeClockMetrics, 50);
 
-  // 2. SMOOTH SLIDING VIEW NAVIGATION ENGINE
-  const actionButtons = document.querySelectorAll('.nav-btn');
-  const systemPageNodes = document.querySelectorAll('.deck-page');
-
-  actionButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const activeRouteID = btn.getAttribute('data-target');
-      
-      // Clear tracking flags across control states
-      actionButtons.forEach(b => b.classList.remove('active'));
-      systemPageNodes.forEach(p => p.classList.remove('active'));
-      
-      // Activate selected block context
-      btn.classList.add('active');
-      const selectedTargetPage = document.getElementById(`page-${activeRouteID}`);
-      if (selectedTargetPage) {
-        selectedTargetPage.classList.add('active');
-      }
-    });
-  });
-
-  // 3. INTERACTIVE ENVIRONMENT MUTATOR (VIBE SWITCHER)
-  const vibeTiles = document.querySelectorAll('[data-vibe-set]');
+  // 2. SIDEBAR THEME SWITCH MATRIX CONTROLLER
+  const themeDots = document.querySelectorAll('.theme-dot');
   const vibeDisplayElement = document.getElementById('current-vibe-display');
 
-  vibeTiles.forEach(tile => {
-    tile.addEventListener('click', () => {
-      const targetedVibe = tile.getAttribute('data-vibe-set');
-      
-      // Inject theme variable attribute keys on system body base
+  const cachedVibe = localStorage.getItem('user-selected-vibe') || 'default';
+  document.body.setAttribute('data-vibe', cachedVibe);
+  updateThemeControlsUI(cachedVibe);
+
+  themeDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const targetedVibe = dot.getAttribute('data-vibe-set');
       document.body.setAttribute('data-vibe', targetedVibe);
-      
-      // Update sidebar state tracking indicator
-      if (vibeDisplayElement) {
-        vibeDisplayElement.textContent = targetedVibe.toUpperCase();
-      }
+      localStorage.setItem('user-selected-vibe', targetedVibe);
+      updateThemeControlsUI(targetedVibe);
     });
   });
 
-  // 4. ANONYMOUS GHOST MAILBOX CONTROLLER MODULE
+  function updateThemeControlsUI(vibeName) {
+    themeDots.forEach(d => {
+      d.classList.toggle('active', d.getAttribute('data-vibe-set') === vibeName);
+    });
+    if (vibeDisplayElement) {
+      vibeDisplayElement.textContent = vibeName.toUpperCase();
+    }
+  }
+
+  // 3. PREMIUM INTERACTIVE VIDEO PLAYER INSTANCE RUNNER
+  const customVideo = document.getElementById('custom-premium-player');
+  const videoPlayBtn = document.getElementById('video-play-pause-btn');
+  const videoMuteBtn = document.getElementById('video-mute-btn');
+  const videoProgressBar = document.getElementById('video-progress-bar');
+  const videoProgressFill = document.getElementById('video-progress-fill');
+
+  if (customVideo) {
+    const togglePlaybackState = () => {
+      if (customVideo.paused) {
+        customVideo.play();
+        videoPlayBtn.textContent = '⏸';
+      } else {
+        customVideo.pause();
+        videoPlayBtn.textContent = '▶';
+      }
+    };
+
+    videoPlayBtn.addEventListener('click', togglePlaybackState);
+    customVideo.addEventListener('click', togglePlaybackState);
+
+    videoMuteBtn.addEventListener('click', () => {
+      customVideo.muted = !customVideo.muted;
+      videoMuteBtn.textContent = customVideo.muted ? '🔇' : '🔊';
+    });
+
+    customVideo.addEventListener('timeupdate', () => {
+      const currentPct = (customVideo.currentTime / customVideo.duration) * 100;
+      if (videoProgressFill) videoProgressFill.style.width = `${currentPct}%`;
+    });
+
+    videoProgressBar.addEventListener('click', (e) => {
+      const barBounds = videoProgressBar.getBoundingClientRect();
+      const clickPosRatio = (e.clientX - barBounds.left) / barBounds.width;
+      customVideo.currentTime = clickPosRatio * customVideo.duration;
+    });
+  }
+
+  // 4. ANONYMOUS MAIL CONTAINER HANDLERS
   const textareaNode = document.getElementById('anon-message');
   const counterCounterNode = document.getElementById('char-count');
   const anonFormNode = document.getElementById('anon-mail-form');
   const successPanelNode = document.getElementById('mail-success');
   const resetMailBtnNode = document.getElementById('mail-reset-btn');
 
-  // Real-time Text Monitoring Interface
   if (textareaNode && counterCounterNode) {
     textareaNode.addEventListener('input', (e) => {
       counterCounterNode.textContent = e.target.value.length;
     });
   }
 
-  // Intercept Form Routing for Seamless In-App Submissions
   if (anonFormNode) {
     anonFormNode.addEventListener('submit', async (e) => {
-      e.preventDefault(); // Stop raw page refresh mechanics
-      
+      e.preventDefault();
       const formData = new FormData(anonFormNode);
-      anonFormNode.style.opacity = '0.5'; // Visual throttle cue
+      anonFormNode.style.opacity = '0.5';
       
       try {
         const response = await fetch(anonFormNode.action, {
@@ -83,23 +105,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         
         if (response.ok) {
-          // Animate panels out to present success screen component
           anonFormNode.style.display = 'none';
           successPanelNode.style.display = 'flex';
           anonFormNode.reset();
           if (counterCounterNode) counterCounterNode.textContent = '0';
         } else {
-          alert("Transmission failed. Confirm form endpoint link configuration inside index.html.");
+          alert("Submission failure. Confirm form token endpoints.");
         }
       } catch (error) {
-        alert("Network routing disruption detected. Try resending.");
+        alert("Transmission dropped. Check networking.");
       } finally {
         anonFormNode.style.opacity = '1';
       }
     });
   }
 
-  // Reset Submission Interface Container States
   if (resetMailBtnNode) {
     resetMailBtnNode.addEventListener('click', () => {
       successPanelNode.style.display = 'none';
