@@ -1,91 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Irfan Safi | Premium Hub</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-</head>
-<body data-vibe="default">
-
-  <div class="workspace-viewport">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain Reserved | Irfan Safi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- PERSISTENT SIDEBAR PANEL -->
-    <aside class="sidebar-anchor">
-      <div class="profile-card-premium">
-        <div class="avatar-glow-wrapper">
-          <div class="avatar-core">IS</div>
-          <div class="glow-ring"></div>
-        </div>
-        <div class="profile-meta">
-          <h2>Irfan Safi</h2>
-          <p class="title-sub">Digital Curator & Creator</p>
-          <div class="location-pill">📍 Chattogram, BD</div>
-        </div>
-      </div>
+    <style>
+        :root {
+            --bg-color: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --accent-glow: rgba(168, 85, 247, 0.15);
+        }
 
-      <!-- Theme Set Engine UI Matrix -->
-      <div class="theme-selector-box">
-        <span class="theme-box-label">THEME MATRIX</span>
-        <div class="theme-dots-row">
-          <button class="theme-dot dot-default active" data-vibe-set="default" title="Standard Dusk"></button>
-          <button class="theme-dot dot-neon" data-vibe-set="neon" title="Midnight Neon"></button>
-          <button class="theme-dot dot-emerald" data-vibe-set="emerald" title="Luxury Emerald"></button>
-          <button class="theme-dot dot-minimal" data-vibe-set="minimal" title="Pure Minimal"></button>
-        </div>
-      </div>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-      <!-- Realtime Client System Log Analytics -->
-      <div class="diagnostics-panel">
-        <div class="diag-row">
-          <span class="diag-lbl">TIME ALIVE</span>
-          <span id="live-age" class="diag-val font-mono">00.00000000</span>
-        </div>
-        <div class="diag-row">
-          <span class="diag-lbl">ENV STATE</span>
-          <span id="current-vibe-display" class="diag-val text-cyan">STANDARD</span>
-        </div>
-      </div>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
 
-      <!-- Static Hardware File Router Stack Links -->
-      <nav class="deck-controls">
-        <a href="index.html" class="nav-btn active">Home Base</a>
-        <a href="onelink.html" class="nav-btn text-blue">🔗 OneLink Matrix</a>
-        <a href="mail.html" class="nav-btn text-purple">📬 Ghost Mail</a>
-        <a href="course.html" class="nav-btn text-gold">✨ Masterclass</a>
-      </nav>
-    </aside>
+        /* Ambient Background Glow */
+        .ambient-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(131, 58, 180, 0.2), rgba(253, 29, 29, 0.1), rgba(252, 176, 69, 0.2));
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: 0;
+            animation: pulse 8s ease-in-out infinite alternate;
+        }
 
-    <!-- CONTENT DISPLAY CONTAINER SLOT -->
-    <main class="content-deck-slot">
-      <div class="section-title-wrap">
-        <h2>Featured Stream</h2>
-        <p class="text-muted">High-production cinematic design concept display.</p>
-      </div>
+        @keyframes pulse {
+            0% { transform: scale(1) translate(-50px, -50px); }
+            100% { transform: scale(1.2) translate(50px, 50px); }
+        }
 
-      <div class="premium-video-wrapper">
-        <div class="video-overlay-tint"></div>
-        <video id="custom-premium-player" poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200" playsinline>
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-41753-large.mp4" type="video/mp4">
-        </video>
+        /* Main Card */
+        .landing-card {
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-        <div class="video-controls-hud">
-          <div class="video-progress-container" id="video-progress-bar">
-            <div class="video-progress-fill" id="video-progress-fill"></div>
-          </div>
-          <div class="hud-buttons-row">
-            <button class="hud-btn" id="video-play-pause-btn">▶</button>
-            <button class="hud-btn" id="video-mute-btn">🔊</button>
-          </div>
-        </div>
-      </div>
-    </main>
+        .landing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6), 0 0 20px var(--accent-glow);
+        }
 
-  </div>
+        /* Status Pill */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #c084fc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.75rem;
+        }
 
-  <script src="app.js"></script>
-</body>
-</html>
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #c084fc;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #c084fc;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /*
