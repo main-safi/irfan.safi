@@ -148,11 +148,6 @@
             margin-bottom: 2rem;
         }
 
-        p strong {
-            color: #f9fafb;
-            font-weight: 600;
-        }
-
         .ig-button {
             display: flex;
             align-items: center;
@@ -286,13 +281,6 @@
             0% { opacity: 0.4; }
             50% { opacity: 0.8; }
             100% { opacity: 0.4; }
-        }
-
-        .end-feed-msg {
-            text-align: center;
-            padding: 2rem;
-            color: #6b7280;
-            font-size: 0.85rem;
         }
 
         /* Modal Overlay for Reading */
@@ -470,6 +458,7 @@
         </div>
     </div>
 
+    <!-- JavaScript Application Script -->
     <script>
         function switchPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -487,18 +476,9 @@
         function renderNextBatch() {
             if (isLoadingMore) return;
             const container = document.getElementById('journal-container');
-            
-            const oldMsg = document.getElementById('end-feed-msg');
-            if (oldMsg) oldMsg.remove();
 
-            if (displayedCount >= allEntries.length) {
-                let endMsg = document.createElement('div');
-                endMsg.id = 'end-feed-msg';
-                endMsg.className = 'end-feed-msg';
-                endMsg.innerText = "You've reached the beginning of your journal archives.";
-                container.appendChild(endMsg);
-                return;
-            }
+            // Stop quietly if all items have been rendered
+            if (displayedCount >= allEntries.length) return;
 
             isLoadingMore = true;
 
@@ -536,7 +516,7 @@
 
                 displayedCount += nextBatch.length;
                 isLoadingMore = false;
-            }, 300);
+            }, 250);
         }
 
         window.addEventListener('scroll', () => {
@@ -561,7 +541,6 @@
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(data.contents, 'text/html');
                 
-                // Get all text blocks from the published Google Doc
                 const paragraphs = doc.querySelectorAll('p, span, li');
                 let parsedEntries = [];
                 let currentEntry = null;
@@ -595,7 +574,7 @@
                     allEntries = parsedEntries;
                 }
             } catch (err) {
-                console.error('Error fetching live doc:', err);
+                console.warn('Error fetching live doc:', err);
             }
 
             document.getElementById('journal-container').innerHTML = '';
@@ -613,7 +592,8 @@
             document.getElementById('reader-modal').classList.remove('open');
         }
 
-        setTimeout(loadGoogleDocJournal, 500);
+        // Initialize live fetch on load
+        setTimeout(loadGoogleDocJournal, 400);
     </script>
 </body>
 </html>
