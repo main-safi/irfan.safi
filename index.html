@@ -484,70 +484,6 @@
         const batchSize = 5;
         let isLoadingMore = false;
 
-        // Complete full master journal history from your Google Doc
-        const fullMasterEntries = [
-            {
-                date: "Sep 28, 2026",
-                content: "আজকে সকালে ঘুম থেকে উঠছি 11 টার পরে,\n\nউঠেই দাঁতের লাস্টে দাঁতে মারতে ব্যথা লাগতেছিল। হয়তো আক্কেল দাঁত উঠতেছে।\n\nআজকে 12 টা দিকে স্কুলে গিয়েছিলাম একলা গাড়িতে করে। রেজিস্ট্রেশন কার্ড জমা দিতে।\n\nগেছি আর আসছি।"
-            },
-            {
-                date: "Sep 27, 2026",
-                content: "আজকে সকাল 8 টায় উঠছি।\n\nস্কুলে গেছি, এক্সাম দিছি জুনিয়র দের সাথে মজা ও করলাম।\n\nআজকে আমাদের বাসায় জুনায়েদের birthday করছি। লুটমি আপুও আসছিল।\n\nএখন চিকেন মাসালা খাইছি পরোটা দিয়ে সেলিম আংকেল আনছে আমাদের জন্য।\n\nএখন বাজে 11 টা একটু আগেও ছাদে চাঁদ দেখছিলাম সবাই বসে, বিমান দেখতেছিলাম।\n\nএকটু পরে ঘুমাই যাব।"
-            },
-            {
-                date: "Sep 26, 2026",
-                content: "আজকে সারাদিন টেনশনই ছিলাম কালকে আমার মডেল টেস্ট গণিত পরীক্ষা যেইটা আমি ছাড়া আর কেউ দিবে না 🌝"
-            },
-            {
-                date: "Sep 25, 2026",
-                content: "Ajke friday chilo.\n\nAjk bikele berate gesilam\nLucky apur ammur bashay.\nChole ashchi abar.\nAjke live bakery theke toast ar ekta mojadar biscuits nise.\n2din por model test exam 🌝.\nJekhkn baje raat 10:49 jai ghumay good night."
-            },
-            {
-                date: "Sep 24, 2026",
-                content: "Ajker din ta kondike je gese.\n\nJodio ajke trionomial podcast dekhei gese."
-            },
-            {
-                date: "Sep 23, 2026",
-                content: "আজকে নাকি দিন আর রাত সমান।\n\nআমার জন্য আজকের দিনটা normal গেছে।"
-            },
-            {
-                date: "Sep 22, 2026",
-                content: "আজকে সকালে ঘুম থেকে\nউঠেই বেজাল লাগছিল।\n\nমামা কল দিচ্ছিল ভাইয়াকে কলেজের ব্যাপারে, কোথায় ভর্তি হইসি, মামাকে কেনো জানানো হয়নি ।\n\nআজকে দুপুরে থেকে সন্ধ্যা পর্যন্ত যেই বৃষ্টি আর বজ্রপাত হইছে। এমনিতে কয়েকদিন ধরে যেই গরম টা পড়তেছে ভালোই হইছে।\n\nরাতের খাবার খাওয়া শেষ এত্তক্ষণ আড্ডা দিচ্ছিলাম এখন বাজে রাতের 1:18 যায় ঘুমাই।"
-            },
-            {
-                date: "Sep 21, 2026",
-                content: "আজকে ঘুম থেকে উঠছি, 11 টার পরে।\n\nদিন টা ভালোই গেছে, আজকে সারাদিন gemini ai use করছিলাম।"
-            },
-            {
-                date: "Sep 20, 2026",
-                content: "সকালে উঠছি 12 টার পরে, আজকে চুল কাটছি।\n\nদুপুরে খেয়ে, শুয়ে শুয়ে নাহিদা নামের একটা ইউটিউবার আছে ওর ব্লগ দেখলাম অনেক ভালো লাগছে। সিলেন্টলি ওর একটিভিটি রেকর্ডস করে।\n\nSolo date রেকর্ড করে, me time spend করে নিজেকে হ্যাপি রাখে একা একা ঘুরতে যায় ক্যাফে যায় ইত্যাদি।\n\nI wish\nআমিও করতে পারতাম।\n\nচা নাস্তা খেয়ে বিকেলে সুমাইয়াদের ঘরে গেছিলাম আমি আম্মু রাফি, ওদের বিড়াল নিয়ে মজা করলাম, আয়েশার সাথে খেলছিলাম etc…\n\nরাত্রে আসছি 10 টা বাজে এসে খাইনাই আড্ডা দিছি 12 টা পর্যন্ত পরে ঘুমাই গেছি।"
-            },
-            {
-                date: "Sep 19, 2026",
-                content: "দুপুরে এখন শুয়ে আছি 4 টা বাজে, সারাদিন ফোনের ভিতরে এই ভালো লাগে না কি করবো ঐটাও বুঝতেছি না। সবাই ফোনে আসক্তি, অফলাইন একটিভিটিও কেও করে না বাইরে আমার বয়সের কেও নাই ও।\n\nঅফলাইন টাইম কাটানোর জন্য কয়েকটা বন্ধু থাকলে ভালো হত।\n.\nরাত্রে ১:১৫ বাজে ঘুমাইছি, কখন যে একটা বাজে গিয়েছে বুঝতেই পারি নাই সবাই মিলে ভাত খেতে খেতে আড্ডা দিচ্ছিলাম। ভ্যানিলা আইসক্রিম টা মজার ছিল।"
-            },
-            {
-                date: "Sep 18, 2026",
-                content: "সকালে উঠেই দেখি সাদমান সাদিক ভাইয়া ফেসবুক গ্রুপে আমাকে রিপ্লাই দিছে।\n\nআজকে 2:37min এর পডকাস্ট পেয়ে মহা খুশি।\n\nCrime and punishment আবার শুরু করছি, মাঝখানে বিরতি নিয়েছিলাম।"
-            },
-            {
-                date: "Sep 17, 2026",
-                content: "আজকে সকালে ঘুম থেকে উঠছি 11 টায়।\n\nউঠেই 500 টাকা খরচ 😭\nHeadphone চলে আসছে।\n\n500 টাকা হিসেবে ভালোই আছে, তবে কনফোর্টেবল না, যেমন টা চেয়েছিলাম তেমন টা না, পরবর্তীতে আরও দামি কিনবো। এটাই noise cancelation ও নাই।"
-            },
-            {
-                date: "Sep 16, 2026",
-                content: "আজকে সকাল 9 টার ঠিক একটু আগে ঘুম ভাঙছে,\nগিয়ে আম্মুকে ডেকে দিলাম।\n\nআজকে স্কুলে যাওয়ার কথা ভর্তি হতে।\nসকালে মেঘলা মেঘলা হয়ে থাকায় যাওয়ার ইচ্ছা ছিল না আম্মুর।\n.\nপরে 11 তার দিকে গিয়েছিলাম।\nভর্তি হইসি 1,000 টাকা নিলো।\n.\n27 তারিখ মডেল টেস্ট এক্সাম দেওয়া লাগবে।\nকালকে থেকে লেখা পড়া শুরু কোচিং ও যাবো।"
-            },
-            {
-                date: "Sep 15, 2026",
-                content: "আজকে সকালে 8টা বাজে ঘুম ভাঙছে,\nউঠে powerbank চার্জ দিয়ে আবার ঘুমানোর চেষ্টা করেছিলাম।\nকারেন্টের যেই অবস্থা 2মিন পর পর যাচ্ছে,\nকালকে থেকে যেই গরমটা না পড়তেছে।\nসকাল থেকে অনেকবার TRINOMIAL PODCAST চ্যানেল রিফ্রেস্ট করলাম ঢুকে ঢুকে দেখলাম আজকে পডকাস্ট আসলো না। 😭\nআম্মু আর রাফি গেছে ডাক্তারের কাছে, 9 টা বাজে রাতের এখনো আসলো না।\n12 তার আগে ঘুমাই গেছি"
-            },
-            {
-                date: "Sep 14, 2026",
-                content: "আজকে দুপুরে ইলিশ মাছ আর ইলিশ মাছের ডিম দিয়ে ভাত খেয়েছিলাম।\nআজকে বিকেলে..."
-            }
-        ];
-
         function renderNextBatch() {
             if (isLoadingMore) return;
             const container = document.getElementById('journal-container');
@@ -600,7 +536,7 @@
 
                 displayedCount += nextBatch.length;
                 isLoadingMore = false;
-            }, 400);
+            }, 300);
         }
 
         window.addEventListener('scroll', () => {
@@ -624,40 +560,42 @@
 
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(data.contents, 'text/html');
-                const textContent = doc.body.innerText || doc.body.textContent;
-
-                const lines = textContent.split('\n');
+                
+                // Get all text blocks from the published Google Doc
+                const paragraphs = doc.querySelectorAll('p, span, li');
                 let parsedEntries = [];
                 let currentEntry = null;
 
-                const numericDateRegex = /^(?:[0-9]{1,2}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{2,4}|[0-9]{4}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{1,2})$/;
-                const textDateRegex = /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|[0-9]{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))/i;
+                const dateRegex = /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|[0-9]{1,2}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{2,4}|[0-9]{4}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{1,2})/i;
 
-                for (let line of lines) {
-                    let trimmed = line.trim();
+                paragraphs.forEach(el => {
+                    let text = el.textContent.trim();
+                    if (!text) return;
+
                     let isDate = (
-                        (trimmed.length >= 4 && trimmed.length <= 25) && 
+                        (text.length >= 4 && text.length <= 25) && 
                         (
-                            numericDateRegex.test(trimmed) || 
-                            textDateRegex.test(trimmed) || 
-                            trimmed.includes('2026') || 
-                            trimmed.includes('2025')
+                            dateRegex.test(text) || 
+                            text.includes('2026') || 
+                            text.includes('2025')
                         )
                     );
 
                     if (isDate) {
                         if (currentEntry) parsedEntries.push(currentEntry);
-                        currentEntry = { date: trimmed, content: [] };
-                    } else if (currentEntry && trimmed) {
-                        currentEntry.content.push(trimmed);
+                        currentEntry = { date: text, content: [] };
+                    } else if (currentEntry) {
+                        currentEntry.content.push(text);
                     }
-                }
+                });
+
                 if (currentEntry) parsedEntries.push(currentEntry);
 
-                // Use live doc entries if successfully parsed, otherwise fallback to full master list
-                allEntries = parsedEntries.length > 3 ? parsedEntries : fullMasterEntries;
+                if (parsedEntries.length > 0) {
+                    allEntries = parsedEntries;
+                }
             } catch (err) {
-                allEntries = fullMasterEntries;
+                console.error('Error fetching live doc:', err);
             }
 
             document.getElementById('journal-container').innerHTML = '';
@@ -675,7 +613,7 @@
             document.getElementById('reader-modal').classList.remove('open');
         }
 
-        setTimeout(loadGoogleDocJournal, 600);
+        setTimeout(loadGoogleDocJournal, 500);
     </script>
 </body>
 </html>
