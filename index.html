@@ -238,51 +238,6 @@
             overflow: hidden;
         }
 
-        /* Skeleton Loading Effect */
-        .skeleton-card {
-            background: rgba(17, 24, 39, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 1.5rem;
-            margin-bottom: 1.25rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skeleton-line {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 4px;
-            animation: pulseShimmer 1.5s infinite ease-in-out;
-        }
-
-        .skeleton-meta {
-            width: 100px;
-            height: 12px;
-            margin-bottom: 0.75rem;
-        }
-
-        .skeleton-title {
-            width: 60%;
-            height: 20px;
-            margin-bottom: 0.75rem;
-        }
-
-        .skeleton-text {
-            width: 100%;
-            height: 14px;
-            margin-bottom: 6px;
-        }
-
-        .skeleton-text.short {
-            width: 80%;
-        }
-
-        @keyframes pulseShimmer {
-            0% { opacity: 0.4; }
-            50% { opacity: 0.8; }
-            100% { opacity: 0.4; }
-        }
-
         /* Modal Overlay for Reading */
         .modal-overlay {
             position: fixed;
@@ -392,7 +347,7 @@
                 </div>
                 
                 <h1>Irfan Safi</h1>
-                <p>Welcome to my personal corner of the web. Here you'll find my daily thoughts, life logs, and journal entries synced automatically from my personal archives.</p>
+                <p>Welcome to my personal corner of the web. Here you'll find my daily thoughts, life logs, and journal entries.</p>
                 
                 <a href="https://www.instagram.com/irfansafi.1/" target="_blank" rel="noopener noreferrer" class="ig-button">
                     <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -409,22 +364,10 @@
         <div id="journal-page" class="page">
             <div class="feed-header">
                 <h2>Daily Journal</h2>
-                <p>Synced live from Google Docs</p>
+                <p>Personal life logs and reflections</p>
             </div>
             <div id="journal-container">
-                <!-- Initial Skeletons -->
-                <div class="skeleton-card">
-                    <div class="skeleton-line skeleton-meta"></div>
-                    <div class="skeleton-line skeleton-title"></div>
-                    <div class="skeleton-line skeleton-text"></div>
-                    <div class="skeleton-line skeleton-text short"></div>
-                </div>
-                <div class="skeleton-card">
-                    <div class="skeleton-line skeleton-meta"></div>
-                    <div class="skeleton-line skeleton-title"></div>
-                    <div class="skeleton-line skeleton-text"></div>
-                    <div class="skeleton-line skeleton-text short"></div>
-                </div>
+                <!-- Journal cards rendered dynamically by JS below -->
             </div>
         </div>
 
@@ -468,118 +411,37 @@
             event.target.classList.add('active');
         }
 
-        let allEntries = [];
-        let displayedCount = 0;
-        const batchSize = 5;
-        let isLoadingMore = false;
+        // Add your journal entries right here easily!
+        const journalEntries = [
+            {
+                date: "March 30, 2026",
+                content: "Today was a productive day focused on building out web features and streamlining code performance. Consistency is key to seeing long-term results."
+            },
+            {
+                date: "March 29, 2026",
+                content: "Spent time rethinking how data flows through personal web pages. Simplicity always wins over complex workarounds."
+            },
+            {
+                date: "March 28, 2026",
+                content: "Started mapping out new goals for the upcoming quarter. Keeping track of daily milestones makes heavy tasks feel manageable."
+            }
+        ];
 
-        function renderNextBatch() {
-            if (isLoadingMore) return;
+        function renderJournal() {
             const container = document.getElementById('journal-container');
+            container.innerHTML = '';
 
-            // Stop quietly if all items have been rendered
-            if (displayedCount >= allEntries.length) return;
-
-            isLoadingMore = true;
-
-            let skeletonDiv = document.createElement('div');
-            skeletonDiv.id = 'temp-skeleton';
-            skeletonDiv.innerHTML = `
-                <div class="skeleton-card">
-                    <div class="skeleton-line skeleton-meta"></div>
-                    <div class="skeleton-line skeleton-title"></div>
-                    <div class="skeleton-line skeleton-text"></div>
-                    <div class="skeleton-line skeleton-text short"></div>
-                </div>
-            `;
-            container.appendChild(skeletonDiv);
-
-            setTimeout(() => {
-                const tempSkel = document.getElementById('temp-skeleton');
-                if (tempSkel) tempSkel.remove();
-
-                const nextBatch = allEntries.slice(displayedCount, displayedCount + batchSize);
-                nextBatch.forEach((entry) => {
-                    let fullText = Array.isArray(entry.content) ? entry.content.join('\n\n') : entry.content;
-                    let snippet = Array.isArray(entry.content) ? entry.content[0] : entry.content.split('\n')[0] || 'Click to read full entry...';
-
-                    let card = document.createElement('div');
-                    card.className = 'entry-card';
-                    card.onclick = () => openModal(entry.date, fullText);
-                    card.innerHTML = `
-                        <div class="entry-meta"><span>${entry.date}</span><span>Journal Entry</span></div>
-                        <div class="entry-title">${entry.date}</div>
-                        <div class="entry-snippet">${snippet}</div>
-                    `;
-                    container.appendChild(card);
-                });
-
-                displayedCount += nextBatch.length;
-                isLoadingMore = false;
-            }, 250);
-        }
-
-        window.addEventListener('scroll', () => {
-            const journalPage = document.getElementById('journal-page');
-            if (!journalPage.classList.contains('active')) return;
-
-            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 300) {
-                renderNextBatch();
-            }
-        });
-
-        async function loadGoogleDocJournal() {
-            const targetUrl = 'https://docs.google.com/document/d/e/2PACX-1vTzSAP7ExXyM6JuEceoCT7iqSu5B0x49i9pUrXn3BqwkLCOvGo3WQjw1zkqAcXzqL40qf2xg7EJMsab/pub';
-            const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
-
-            try {
-                const response = await fetch(proxyUrl);
-                const data = await response.json();
-                
-                if (!data.contents) throw new Error('Proxy failed');
-
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(data.contents, 'text/html');
-                
-                const paragraphs = doc.querySelectorAll('p, span, li');
-                let parsedEntries = [];
-                let currentEntry = null;
-
-                const dateRegex = /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|[0-9]{1,2}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{2,4}|[0-9]{4}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{1,2})/i;
-
-                paragraphs.forEach(el => {
-                    let text = el.textContent.trim();
-                    if (!text) return;
-
-                    let isDate = (
-                        (text.length >= 4 && text.length <= 25) && 
-                        (
-                            dateRegex.test(text) || 
-                            text.includes('2026') || 
-                            text.includes('2025')
-                        )
-                    );
-
-                    if (isDate) {
-                        if (currentEntry) parsedEntries.push(currentEntry);
-                        currentEntry = { date: text, content: [] };
-                    } else if (currentEntry) {
-                        currentEntry.content.push(text);
-                    }
-                });
-
-                if (currentEntry) parsedEntries.push(currentEntry);
-
-                if (parsedEntries.length > 0) {
-                    allEntries = parsedEntries;
-                }
-            } catch (err) {
-                console.warn('Error fetching live doc:', err);
-            }
-
-            document.getElementById('journal-container').innerHTML = '';
-            displayedCount = 0;
-            renderNextBatch();
+            journalEntries.forEach((entry) => {
+                let card = document.createElement('div');
+                card.className = 'entry-card';
+                card.onclick = () => openModal(entry.date, entry.content);
+                card.innerHTML = `
+                    <div class="entry-meta"><span>${entry.date}</span><span>Journal Entry</span></div>
+                    <div class="entry-title">${entry.date}</div>
+                    <div class="entry-snippet">${entry.content}</div>
+                `;
+                container.appendChild(card);
+            });
         }
 
         function openModal(date, text) {
@@ -592,8 +454,8 @@
             document.getElementById('reader-modal').classList.remove('open');
         }
 
-        // Initialize live fetch on load
-        setTimeout(loadGoogleDocJournal, 400);
+        // Initialize on load
+        renderJournal();
     </script>
 </body>
 </html>
