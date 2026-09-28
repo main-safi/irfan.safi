@@ -425,9 +425,7 @@
 
         // Fetch and parse Google Doc via CORS Proxy
         async function loadGoogleDocJournal() {
-            const docId = '1j9CFoyaJ9SvwmK4fQWlClIFxOIrf4L-uxosRB4tFtXc';
-            const targetUrl = `https://docs.google.com/document/d/${docId}/pub`;
-            // Using allorigins proxy to bypass browser CORS restrictions
+            const targetUrl = 'https://docs.google.com/document/d/e/2PACX-1vTzSAP7ExXyM6JuEceoCT7iqSu5B0x49i9pUrXn3BqwkLCOvGo3WQjw1zkqAcXzqL40qf2xg7EJMsab/pub';
             const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
             const container = document.getElementById('journal-container');
 
